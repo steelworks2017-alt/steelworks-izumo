@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>株式会社スチールワークス｜鉄筋工事</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=JetBrains+Mono:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+/* ================================================================
+   案E　ハイセンス・設計図型（クリア）
+   ・電話番号／URL などの正式情報は、下のスクリプトの CONFIG を書き換えるだけで全体に反映されます。
+   ・トップの動画：CONFIG.heroVideo に mp4 のファイル名を入れると、線画アニメーションの代わりに動画が流れます。
+   ================================================================ */
+:root{
+  --paper:#f6f9fc; --paper2:#eef4fa; --ink:#0f2540; --ink2:#3a5373; --line:#c9d7e6; --line2:#dfe8f1;
+  --cyan:#14a6d8; --cyan2:#7fd3f0; --steel:#7b8794;
+  --mono:'JetBrains Mono',ui-monospace,Consolas,monospace;
+  --sans:'Zen Kaku Gothic New','Hiragino Kaku Gothic ProN','Yu Gothic',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);color:var(--ink);background:var(--paper);line-height:1.85;-webkit-font-smoothing:antialiased;letter-spacing:.02em}
+a{color:inherit;text-decoration:none}
+/* 方眼 */
+.grid-bg{background-image:
+  linear-gradient(var(--line2) 1px,transparent 1px),linear-gradient(90deg,var(--line2) 1px,transparent 1px),
+  linear-gradient(rgba(201,215,230,.45) 1px,transparent 1px),linear-gradient(90deg,rgba(201,215,230,.45) 1px,transparent 1px);
+  background-size:120px 120px,120px 120px,24px 24px,24px 24px}
+.mono{font-family:var(--mono)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 32px}
+
+/* ---------- header ---------- */
+header{position:fixed;inset:0 0 auto 0;z-index:50;transition:.3s;border-bottom:1px solid transparent}
+header.scrolled{background:rgba(246,249,252,.82);backdrop-filter:blur(14px);border-color:var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:72px}
+.logo{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:.08em}
+.logo-mark{width:34px;height:34px;border:1.5px solid var(--ink);position:relative}
+.logo-mark::before,.logo-mark::after{content:"";position:absolute;background:var(--cyan)}
+.logo-mark::before{left:6px;right:6px;top:15px;height:2px}
+.logo-mark::after{top:6px;bottom:6px;left:15px;width:2px}
+.logo small{display:block;font:400 10px/1 var(--mono);letter-spacing:.24em;color:var(--ink2);margin-top:4px}
+.nav ul{display:flex;gap:34px;list-style:none;font-size:14px;font-weight:500}
+.nav ul a{position:relative;padding:4px 0}
+.nav ul a::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:0;background:var(--cyan);transition:.3s}
+.nav ul a:hover::after{width:100%}
+.nav .cta{border:1px solid var(--ink);padding:9px 20px;font-size:13px;font-weight:700;transition:.25s}
+.nav .cta:hover{background:var(--ink);color:#fff}
+@media(max-width:900px){.nav ul{display:none}}
+
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden;border-bottom:1px solid var(--line)}
+.hero-media{position:absolute;inset:0}
+.hero-media video{width:100%;height:100%;object-fit:cover;display:none}
+.hero-media.has-video video{display:block}
+.hero-media.has-video svg{display:none}
+.hero-media svg{position:absolute;right:-4%;top:50%;transform:translateY(-50%);width:68%;height:auto;max-height:92%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--paper) 0%,rgba(246,249,252,.92) 34%,rgba(246,249,252,0) 64%);pointer-events:none}
+.hero-content{position:relative;z-index:2;width:100%;padding-left:78px}  /* 32px＋ロゴ枠34px＋すき間12px＝「株」の頭に合わせる */
+@media(max-width:900px){.hero-content{padding-left:32px}}
+.tag{display:inline-flex;align-items:center;gap:10px;font:400 12px/1 var(--mono);letter-spacing:.2em;color:var(--cyan);margin-bottom:28px}
+.tag::before{content:"";width:28px;height:1px;background:var(--cyan)}
+.hero h1{font-size:clamp(34px,5.2vw,68px);font-weight:900;line-height:1.28;letter-spacing:.04em}
+.hero h1 .thin{font-weight:400;color:var(--ink2)}
+.hero p.lead{margin-top:28px;font-size:clamp(15px,1.4vw,18px);color:var(--ink2);max-width:520px}
+.hero .btns{margin-top:44px;display:flex;gap:16px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:14px;padding:16px 30px;font-weight:700;font-size:14px;transition:.25s}
+.btn.solid{background:var(--ink);color:#fff}
+.btn.solid:hover{background:var(--cyan)}
+.btn.ghost{border:1px solid var(--ink)}
+.btn.ghost:hover{background:#fff}
+.btn .arr{font-family:var(--mono)}
+.hero-meta{position:absolute;left:32px;bottom:28px;z-index:2;font:400 11px/1.8 var(--mono);color:var(--steel);letter-spacing:.14em}
+.scroll{position:absolute;right:32px;bottom:28px;z-index:2;font:400 11px var(--mono);letter-spacing:.3em;color:var(--steel);writing-mode:vertical-rl;display:flex;align-items:center;gap:12px}
+.scroll::after{content:"";width:1px;height:60px;background:linear-gradient(var(--steel),transparent);animation:sc 2s infinite}
+@keyframes sc{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+@media(max-width:900px){.hero-media svg{width:120%;right:-30%;opacity:.35}.hero::after{background:rgba(246,249,252,.55)}}
+
+/* 線画アニメ */
+.draw{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.draw .main{stroke:var(--ink);stroke-width:2.2}
+.draw .hoop{stroke:var(--cyan);stroke-width:1.4}
+.draw .dim{stroke:var(--steel);stroke-width:.8;stroke-dasharray:4 4}
+.draw .ln{stroke-dasharray:var(--L);stroke-dashoffset:var(--L);animation:dr 1.6s cubic-bezier(.6,.05,.3,1) forwards;animation-delay:var(--d)}
+.draw text{font:400 11px var(--mono);fill:var(--steel);letter-spacing:.1em;opacity:0;animation:fi .8s forwards;animation-delay:var(--d)}
+@keyframes dr{to{stroke-dashoffset:0}}
+@keyframes fi{to{opacity:1}}
+
+/* ---------- 数値バンド ---------- */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--line);background:#fff}
+.stat{padding:44px 32px;border-right:1px solid var(--line);position:relative}
+.stat:last-child{border-right:0}
+.stat .k{font:400 11px var(--mono);letter-spacing:.22em;color:var(--steel)}
+.stat .v{font:600 clamp(36px,4vw,54px)/1.1 var(--mono);margin-top:10px;color:var(--ink)}
+.stat .v small{font:700 15px var(--sans);margin-left:6px;color:var(--ink2)}
+.stat::before{content:"";position:absolute;left:32px;top:0;width:36px;height:3px;background:var(--cyan)}
+@media(max-width:700px){.stats{grid-template-columns:1fr}.stat{border-right:0;border-bottom:1px solid var(--line)}}
+
+/* ---------- セクション共通 ---------- */
+section.sec{padding:130px 0;position:relative}
+.sec-head{display:grid;grid-template-columns:240px 1fr;gap:40px;margin-bottom:70px;align-items:end}
+.sec-no{font:300 13px var(--mono);letter-spacing:.24em;color:var(--cyan)}
+.sec-no b{display:block;font:600 64px/1 var(--mono);color:transparent;-webkit-text-stroke:1px var(--ink);letter-spacing:0;margin-top:8px}
+.sec-head h2{font-size:clamp(26px,3vw,38px);font-weight:900;line-height:1.4}
+.sec-head p{color:var(--ink2);margin-top:14px;max-width:620px}
+@media(max-width:800px){.sec-head{grid-template-columns:1fr;gap:16px}}
+
+/* ---------- 事業内容（図面カード） ---------- */
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--line);background:#fff}
+.card{padding:38px 28px 34px;border-right:1px solid var(--line);position:relative;transition:.35s}
+.card:last-child{border-right:0}
+.card:hover{background:var(--paper2)}
+.card .no{font:400 11px var(--mono);color:var(--steel);letter-spacing:.2em}
+.card svg{width:64px;height:64px;margin:26px 0 22px;stroke:var(--ink);fill:none;stroke-width:1.4}
+.card svg .c{stroke:var(--cyan)}
+.card h3{font-size:18px;font-weight:700;margin-bottom:10px}
+.card p{font-size:14px;color:var(--ink2);line-height:1.8}
+.card::after{content:"";position:absolute;left:28px;right:28px;bottom:0;height:2px;background:var(--cyan);transform:scaleX(0);transform-origin:left;transition:.4s}
+.card:hover::after{transform:scaleX(1)}
+@media(max-width:960px){.cards{grid-template-columns:1fr 1fr}.card:nth-child(2){border-right:0}.card:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+@media(max-width:560px){.cards{grid-template-columns:1fr}.card{border-right:0;border-bottom:1px solid var(--line)}}
+
+/* ---------- 強み ---------- */
+.strengths{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.st{background:rgba(255,255,255,.72);backdrop-filter:blur(6px);border:1px solid var(--line);padding:40px 34px;position:relative}
+.st .corner{position:absolute;width:14px;height:14px;border-color:var(--cyan);border-style:solid}
+.st .tl{left:-1px;top:-1px;border-width:2px 0 0 2px}.st .br{right:-1px;bottom:-1px;border-width:0 2px 2px 0}
+.st .n{font:600 40px/1 var(--mono);color:var(--cyan2)}
+.st h3{font-size:20px;font-weight:900;margin:18px 0 12px}
+.st p{font-size:14.5px;color:var(--ink2)}
+@media(max-width:900px){.strengths{grid-template-columns:1fr}}
+
+/* ---------- 3D配筋図 ---------- */
+.feature{display:grid;grid-template-columns:1.05fr 1fr;gap:70px;align-items:center}
+.feature .panel{background:var(--ink);aspect-ratio:4/3;position:relative;overflow:hidden}
+.feature .panel svg{position:absolute;inset:0;width:100%;height:100%}
+.feature .panel .lbl{position:absolute;left:18px;top:14px;font:400 11px var(--mono);letter-spacing:.2em;color:var(--cyan2)}
+.feature h3{font-size:clamp(24px,2.6vw,32px);font-weight:900;line-height:1.5;margin-bottom:20px}
+.feature ul{list-style:none;margin-top:26px;border-top:1px solid var(--line)}
+.feature li{padding:16px 0;border-bottom:1px solid var(--line);display:flex;gap:18px;font-size:15px}
+.feature li span{font:400 12px var(--mono);color:var(--cyan);padding-top:3px}
+@media(max-width:900px){.feature{grid-template-columns:1fr;gap:40px}}
+.spin{transform-origin:50% 55%;animation:spin 18s linear infinite}
+@keyframes spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+
+/* ---------- 施工分野 ---------- */
+.fields{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--ink)}
+.field{padding:28px 6px 30px;border-bottom:1px solid var(--line)}
+.field .t{font:400 11px var(--mono);color:var(--steel);letter-spacing:.2em}
+.field h4{font-size:17px;font-weight:700;margin-top:10px}
+.areas{margin-top:46px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.areas .lab{font:400 12px var(--mono);letter-spacing:.2em;color:var(--steel);margin-right:12px}
+.chip{border:1px solid var(--line);background:#fff;padding:7px 16px;font-size:14px}
+@media(max-width:800px){.fields{grid-template-columns:1fr 1fr}}
+
+/* ---------- 会社概要（図面の表題欄） ---------- */
+.titleblock{border:1.5px solid var(--ink);background:#fff;display:grid;grid-template-columns:1fr 300px}
+.tb-table{width:100%;border-collapse:collapse}
+.tb-table th,.tb-table td{border-bottom:1px solid var(--line);padding:18px 24px;text-align:left;vertical-align:top;font-size:15px}
+.tb-table tr:last-child th,.tb-table tr:last-child td{border-bottom:0}
+.tb-table th{width:190px;font-weight:500;color:var(--ink2);border-right:1px solid var(--line);font-size:13px}
+.tb-side{border-left:1.5px solid var(--ink);display:flex;flex-direction:column}
+.tb-side div{padding:18px 22px;border-bottom:1px solid var(--line)}
+.tb-side div:last-child{border-bottom:0;flex:1}
+.tb-side .k{font:500 12px var(--sans);letter-spacing:.08em;color:var(--steel)}
+.tb-side .v{font:600 15px var(--mono);margin-top:4px}
+.tb-side .yt{display:inline-flex;align-items:center;gap:10px;margin-top:8px;padding:8px 14px;border:1px solid var(--ink);font-weight:700;font-size:14px;transition:.25s}
+.tb-side .yt:hover{background:var(--ink);color:#fff}
+.tb-side .big{font:900 22px/1.4 var(--sans);letter-spacing:.06em}
+@media(max-width:900px){.titleblock{grid-template-columns:1fr}.tb-side{border-left:0;border-top:1.5px solid var(--ink)}.tb-table th{width:120px}}
+
+/* ---------- 採用 ---------- */
+.recruit{background:var(--ink);color:#fff;padding:110px 0;position:relative;overflow:hidden}
+.recruit .grid-bg{position:absolute;inset:0;opacity:.07;filter:invert(1)}
+.recruit .in{position:relative;display:grid;grid-template-columns:1fr auto;gap:40px;align-items:center}
+.recruit .sec-no{color:var(--cyan2)}
+.recruit h2{font-size:clamp(28px,3.4vw,44px);font-weight:900;line-height:1.45;margin-top:14px}
+.recruit p{color:#b9c8da;margin-top:18px;max-width:600px}
+.recruit .btn.solid{background:var(--cyan)}
+.recruit .btn.solid:hover{background:#fff;color:var(--ink)}
+@media(max-width:800px){.recruit .in{grid-template-columns:1fr}}
+
+/* ---------- お問い合わせ ---------- */
+.contact{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--line);background:#fff}
+.ct{padding:44px 36px;border-right:1px solid var(--line)}
+.ct:last-child{border-right:0}
+.ct .k{font:400 11px var(--mono);letter-spacing:.22em;color:var(--steel)}
+.ct .v{font:600 clamp(20px,2vw,26px)/1.4 var(--mono);margin-top:14px;word-break:break-all}
+.ct .v.ja{font-family:var(--sans);font-size:17px;font-weight:700}
+.ct .note{font-size:13px;color:var(--ink2);margin-top:10px}
+@media(max-width:900px){.contact{grid-template-columns:1fr}.ct{border-right:0;border-bottom:1px solid var(--line)}}
+
+.access{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:24px}
+.acc{display:block;background:#fff;border:1px solid var(--line);padding:34px 36px;position:relative;transition:.3s}
+.acc:hover{border-color:var(--cyan);box-shadow:0 10px 30px rgba(20,166,216,.12);transform:translateY(-2px)}
+.acc .k{font:400 11px var(--mono);letter-spacing:.22em;color:var(--steel)}
+.acc h3{font-size:20px;font-weight:900;margin:10px 0 6px}
+.acc p{font-size:15px;color:var(--ink2)}
+.acc .go{display:inline-flex;align-items:center;gap:8px;margin-top:18px;padding:10px 18px;background:var(--ink);color:#fff;font-weight:700;font-size:14px;transition:.25s}
+.acc:hover .go{background:var(--cyan)}
+@media(max-width:800px){.access{grid-template-columns:1fr}}footer{border-top:1px solid var(--line);padding:40px 0;font-size:12px;color:var(--steel)}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+footer .mono{letter-spacing:.16em}
+
+/* 表示アニメ */
+.rv{opacity:0;transform:translateY(24px);transition:opacity .9s ease,transform .9s ease}
+.rv.on{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.draw .ln{animation:none;stroke-dashoffset:0}.draw text{opacity:1;animation:none}.spin{animation:none}}
+/* ---------- ショート動画ガチャ（#gacha の中だけ） ---------- */
+#gacha .g-stage{display:grid;grid-template-columns:minmax(280px,480px) 1fr;gap:60px;align-items:center}
+@media(max-width:900px){#gacha .g-stage{grid-template-columns:1fr}}
+#gacha svg{width:100%;height:auto;display:block;overflow:visible}
+#gacha .ln{fill:none;stroke:var(--ink);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+#gacha .ln2{fill:none;stroke:var(--ink);stroke-width:1.2}
+#gacha .thin{fill:none;stroke:var(--ink2);stroke-width:.8}
+#gacha .dim{fill:none;stroke:var(--steel);stroke-width:.8;stroke-dasharray:4 4}
+#gacha .dimt{font:400 11px var(--mono);fill:var(--steel);letter-spacing:.08em}
+#gacha .glass{fill:rgba(255,255,255,.55);stroke:var(--ink);stroke-width:2}
+#gacha .panel{fill:#fff;stroke:var(--ink);stroke-width:2}
+#gacha .hatch{stroke:var(--ink);stroke-width:1}
+#gacha .ttl{font:900 30px var(--sans);fill:var(--ink);letter-spacing:.06em}
+#gacha .lab{font:400 10px var(--mono);fill:var(--steel);letter-spacing:.18em}
+#gacha .cap .s{fill:#fff;stroke:var(--ink);stroke-width:1.4}
+#gacha .cap .h{stroke:var(--ink);stroke-width:1.4}
+#gacha .cap.gold .h{fill:#c9a227}
+#gHandle{cursor:pointer;transform-box:fill-box;transform-origin:center}
+#gHandle:hover .knob{fill:var(--cyan)}
+#gHandle .knob{fill:var(--ink);transition:fill .2s}
+#gacha .g-spin{animation:ghs 1.2s cubic-bezier(.5,0,.3,1)}
+@keyframes ghs{to{transform:rotate(360deg)}}
+#gCaps.g-shake{animation:gsh .12s 8 linear}
+@keyframes gsh{0%{transform:translate(0,0)}25%{transform:translate(2px,-2px)}50%{transform:translate(-2px,1px)}75%{transform:translate(1px,2px)}100%{transform:translate(0,0)}}
+#gacha .g-pulse{animation:gpl 1.6s ease-in-out infinite}
+@keyframes gpl{0%,100%{opacity:.35}50%{opacity:1}}
+#gacha .g-k{font:400 11px var(--mono);letter-spacing:.22em;color:var(--steel)}
+#gacha .g-btn{border:0;cursor:pointer;margin-top:22px;font-size:16px;padding:18px 34px}
+#gacha .g-btn:disabled{background:var(--steel);cursor:default}
+#gacha .g-result{margin-top:30px;background:#fff;border:1.5px solid var(--ink);padding:28px 30px;position:relative;display:none}
+#gacha .g-result.show{display:block;animation:grin .5s ease}
+@keyframes grin{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+#gacha .g-result .corner{position:absolute;width:14px;height:14px;border-color:var(--cyan);border-style:solid}
+#gacha .g-result .tl{left:-2px;top:-2px;border-width:3px 0 0 3px}#gacha .g-result .br{right:-2px;bottom:-2px;border-width:0 3px 3px 0}
+#gacha .g-rank{display:none}
+#gacha .g-result.big .g-rank{color:#c9a227}
+#gacha .g-result h3{font-size:24px;font-weight:900;margin:8px 0;line-height:1.45}
+#gacha .g-result p{color:var(--ink2);font-size:14.5px}
+#gacha .g-result a{display:inline-flex;align-items:center;gap:10px;margin-top:18px;padding:11px 20px;border:1px solid var(--ink);font-weight:700;font-size:14px;transition:.25s}
+#gacha .g-result a:hover{background:var(--ink);color:#fff}/* SPECIAL ボタン（3D の下）とガチャ欄の出し入れ */
+.sp-btn{margin-top:18px;width:100%;display:flex;align-items:center;gap:16px;padding:16px 20px;background:#fff;border:1.5px solid var(--ink);cursor:pointer;font-family:var(--sans);color:var(--ink);text-align:left;position:relative;overflow:hidden;transition:.3s}
+.sp-btn::before{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(127,211,240,.35) 50%,transparent 70%);transform:translateX(-100%);animation:spsh 3.2s ease-in-out infinite}
+@keyframes spsh{0%,55%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+.sp-btn:hover{background:var(--ink);color:#fff}
+.sp-tag{font:600 11px var(--mono);letter-spacing:.24em;color:#fff;background:var(--cyan);padding:5px 10px}
+.sp-txt{font-weight:900;font-size:17px;flex:1}
+.sp-cap svg{display:block;transition:transform .6s}
+.sp-btn:hover .sp-cap svg{transform:rotate(360deg)}
+.g-player{position:fixed;inset:0;z-index:100;background:rgba(15,37,64,.78);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center}
+.g-player.open{display:flex}
+.g-pbox{position:relative;height:min(86vh,820px);aspect-ratio:9/16;background:#000;border:1.5px solid #fff}
+.g-pbox video,.g-pbox iframe{width:100%;height:100%;border:0;display:block;background:#000}
+.g-pclose{position:absolute;right:0;top:-44px;background:none;border:1px solid #fff;color:#fff;padding:7px 14px;font:500 13px var(--sans);cursor:pointer}
+#gacha{display:none}
+#gacha.open{display:block;animation:grin .5s ease}
+#gacha .g-close{position:absolute;right:32px;top:40px;background:none;border:1px solid var(--line);padding:8px 16px;font:500 13px var(--sans);color:var(--ink2);cursor:pointer}
+#gacha .g-close:hover{border-color:var(--ink);color:var(--ink)}/* 施工分野の写真ボタンと写真ビューア */
+.ph-btn{margin-top:16px;display:inline-flex;align-items:center;gap:8px;padding:9px 16px;background:#fff;border:1px solid var(--ink);font:700 13px var(--sans);color:var(--ink);cursor:pointer;transition:.25s}
+.ph-btn .mono{font-size:11px;color:var(--steel);border-left:1px solid var(--line);padding-left:8px}
+.ph-btn:hover{background:var(--ink);color:#fff}.ph-btn:hover .mono{color:var(--cyan2)}
+.ph-view{position:fixed;inset:0;z-index:110;background:rgba(15,37,64,.9);backdrop-filter:blur(6px);display:none;flex-direction:column;align-items:center;justify-content:center;padding:60px 70px 20px}
+.ph-view.open{display:flex}
+.ph-top{position:absolute;left:0;right:0;top:0;height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 24px;color:#fff}
+.ph-top b{font-weight:900;letter-spacing:.06em}.ph-top .mono{font-size:12px;color:var(--cyan2);margin-left:14px}
+.ph-x{background:none;border:1px solid #fff;color:#fff;padding:7px 14px;font:500 13px var(--sans);cursor:pointer}
+.ph-main{flex:1;min-height:0;width:100%;display:flex;align-items:center;justify-content:center}
+.ph-main img{max-width:100%;max-height:100%;object-fit:contain;border:1.5px solid #fff;background:#000}
+.ph-nav{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border:1px solid #fff;background:rgba(15,37,64,.5);color:#fff;font:400 22px var(--mono);cursor:pointer}
+.ph-nav:hover{background:var(--cyan)}.ph-prev{left:12px}.ph-next{right:12px}
+.ph-thumbs{display:flex;gap:10px;margin-top:16px}
+.ph-thumbs img{width:84px;height:60px;object-fit:cover;border:2px solid transparent;opacity:.55;cursor:pointer;transition:.2s}
+.ph-thumbs img.on{border-color:var(--cyan);opacity:1}
+@media(max-width:700px){.ph-view{padding:60px 8px 14px}.ph-thumbs img{width:56px;height:42px}.ph-nav{width:40px;height:40px}}</style>
+</head>
+<body>
+
+<header id="hd">
+  <div class="wrap nav">
+    <a href="#top" class="logo"><span class="logo-mark"></span><span>株式会社スチールワークス<small>STEEL WORKS CO., LTD.</small></span></a>
+    <ul>
+      <li><a href="#service">事業内容</a></li>
+      <li><a href="#strength">強み</a></li>
+      <li><a href="#tech">3D配筋図</a></li>
+      <li><a href="#company">会社概要</a></li>
+      <li><a href="#recruit">採用情報</a></li>
+    </ul>
+    <a href="#contact" class="cta">お問い合わせ</a>
+  </div>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="hero grid-bg" id="top">
+  <div class="hero-media" id="heroMedia">
+    <video id="heroVideo" muted loop playsinline autoplay preload="auto"></video>
+    <!-- 動画が無いときの線画アニメ（柱の鉄筋かご） -->
+    <svg class="draw" viewBox="0 0 760 640" aria-hidden="true">
+      <g id="cage"></g>
+    </svg>
+  </div>
+  <div class="wrap hero-content">
+    <div class="tag mono">REINFORCING BAR WORKS</div>
+    <h1>土木鉄筋工事 <span class="thin">一式</span><br>建築鉄筋工事 <span class="thin">一式</span></h1>
+    <p class="lead">精度と安全管理で、1つずつ確実に仕上げます。</p>
+    <div class="btns">
+      <a href="#service" class="btn solid">事業内容を見る <span class="arr">→</span></a>
+      <a href="#contact" class="btn ghost">お問い合わせ <span class="arr">→</span></a>
+    </div>
+  </div>
+  <div class="hero-meta">DWG.NO. SW-001　/　SCALE 1:50<br>IZUMO, SHIMANE, JAPAN</div>
+  <div class="scroll">SCROLL</div>
+</section>
+
+<!-- ================= STATS ================= -->
+<div class="stats">
+  <div class="stat rv"><div class="k">ESTABLISHED</div><div class="v">2020<small>年 法人設立</small></div></div>
+  <div class="stat rv"><div class="k">MEMBERS</div><div class="v">15<small>名</small></div></div>
+  <div class="stat rv"><div class="k">AREAS</div><div class="v" style="font-family:var(--sans);font-weight:900;font-size:clamp(28px,3vw,40px);line-height:1.35">全国対応</div></div>
+</div>
+
+<!-- ================= SERVICE ================= -->
+<section class="sec grid-bg" id="service">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="sec-no">SECTION<b>01</b></div>
+      <div><h2>事業内容</h2><p>鉄筋の加工から現場での組立、出来形の管理まで。図面を読み解き、構造物の骨組みを正確につくります。</p></div>
+    </div>
+    <div class="cards rv">
+      <div class="card"><div class="no">01 / FABRICATION</div>
+        <svg viewBox="0 0 64 64"><path d="M8 48h30a10 10 0 0 0 10-10V12"/><circle class="c" cx="48" cy="12" r="3"/><path class="c" d="M4 56h56"/></svg>
+        <h3>加工</h3><p>中国エリア島根県では、自社工場で切断・曲げ加工。加工帳にもとづき、寸法を確かめながら仕上げます。</p></div>
+      <div class="card"><div class="no">02 / ASSEMBLY</div>
+        <svg viewBox="0 0 64 64"><rect x="14" y="8" width="36" height="48"/><path class="c" d="M14 18h36M14 30h36M14 42h36"/><path d="M22 8v48M42 8v48"/></svg>
+        <h3>組立・据付</h3><p>搬入から組立・据付まで、図面通りに組み上げます。</p></div>
+      <div class="card"><div class="no">03 / MANAGEMENT</div>
+        <svg viewBox="0 0 64 64"><path d="M8 52V12M8 52h48"/><path class="c" d="M8 40l14-10 12 6 20-18"/><path d="M48 18h6v6"/></svg>
+        <h3>施工管理</h3><p>かぶり・継手・定着を確認し、出来形を記録。品質を数字で管理します。</p></div>
+      <div class="card"><div class="no">04 / FLEXIBILITY</div>
+        <svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="22"/><path class="c" d="M32 10v44M10 32h44"/><circle cx="32" cy="32" r="4"/></svg>
+        <h3>柔軟な対応</h3><p>土木から建築まで、規模や工程に合わせて人員と段取りを柔軟に組みます。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= STRENGTH ================= -->
+<section class="sec" id="strength" style="background:var(--paper2)">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="sec-no">SECTION<b>02</b></div>
+      <div><h2>私たちの強み</h2><p>見えなくなる部分だからこそ、手を抜かない。完成後には隠れる鉄筋に、確かな仕事を残します。</p></div>
+    </div>
+    <div class="strengths">
+      <div class="st rv"><i class="corner tl"></i><i class="corner br"></i><div class="n mono">01</div><h3>安全第一</h3><p>朝礼・KY活動・保護具の確認を徹底。安全な段取りが、良い品質の土台です。</p></div>
+      <div class="st rv"><i class="corner tl"></i><i class="corner br"></i><div class="n mono">02</div><h3>品質・精度</h3><p>ピッチ・かぶり・定着長をひとつずつ確認します。</p></div>
+      <div class="st rv"><i class="corner tl"></i><i class="corner br"></i><div class="n mono">03</div><h3>一貫対応</h3><p>加工・運搬・組立・管理を自社で。工程のつなぎ目で生まれるずれを減らします。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 3D ================= -->
+<section class="sec grid-bg" id="tech">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="sec-no">SECTION<b>03</b></div>
+      <div><h2>3D配筋図 × 社内教育</h2><p>AIを活用して図面から3D配筋図をつくり、組立の打合せや社内教育に役立てています。</p></div>
+    </div>
+    <div class="feature">
+      <div>
+        <div class="panel rv">
+          <span class="lbl">3D REBAR MODEL</span>
+          <svg viewBox="0 0 400 300" aria-hidden="true"><g id="iso"></g></svg>
+        </div>
+        <button class="sp-btn rv" id="spOpen" type="button">
+          <span class="sp-tag">SPECIAL</span>
+          <span class="sp-txt">ショート動画ガチャを回す</span>
+          <span class="sp-cap" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><circle cx="12" cy="12" r="10" fill="#fff" stroke="#0f2540" stroke-width="1.5"/><path d="M2 12a10 10 0 0 1 20 0z" fill="#14a6d8" stroke="#0f2540" stroke-width="1.5"/></svg></span>
+        </button>
+      </div>
+      <div class="rv">
+        <h3>作るものの形が、<br>見てわかる。</h3>
+        <p style="color:var(--ink2)">平面の図面だけでは伝わりにくい鉄筋の重なりや順番も、3Dで回して見ればひと目でわかります。経験の浅いスタッフも、外国人スタッフも、同じ絵を見ながら覚えられます。</p>
+        <ul>
+          <li><span>01</span>図面・リストから鉄筋を立体で再現</li>
+          <li><span>02</span>組立の順番を、現場に入る前に共有</li>
+          <li><span>03</span>新人・外国人スタッフの教育にも活用</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= GACHA ================= -->
+<section class="sec" id="gacha" style="background:var(--paper2)">
+  <div class="wrap" style="position:relative">
+    <button class="g-close" id="gClose" type="button">閉じる ×</button>
+    <div class="sec-head rv">
+      <div class="sec-no">SPECIAL<b>SW</b></div>
+      <div><h2>ショート動画ガチャ</h2><p>ハンドルを回すと、スチールワークスのショート動画がひとつ出てきます。</p></div>
+    </div>
+    <div class="g-stage">
+      <div class="rv">
+        <svg viewBox="0 0 520 720" aria-label="ガチャの本体">
+          <line class="dim" x1="40" y1="60" x2="40" y2="660"/>
+          <line class="ln2" x1="34" y1="60" x2="46" y2="60"/><line class="ln2" x1="34" y1="660" x2="46" y2="660"/>
+          <text class="dimt" x="30" y="370" transform="rotate(-90 30 370)" text-anchor="middle">H = 600</text>
+          <line class="dim" x1="70" y1="696" x2="450" y2="696"/>
+          <line class="ln2" x1="70" y1="690" x2="70" y2="702"/><line class="ln2" x1="450" y1="690" x2="450" y2="702"/>
+          <text class="dimt" x="260" y="714" text-anchor="middle">W = 380</text>
+          <line class="thin" x1="80" y1="250" x2="440" y2="250" stroke-dasharray="10 3 2 3" opacity=".6"/>
+          <rect class="panel" x="214" y="60" width="92" height="26" rx="3"/>
+          <text class="lab" x="260" y="78" text-anchor="middle" style="font-weight:600;fill:var(--ink)">SW</text>
+          <defs><clipPath id="gGl"><circle cx="260" cy="250" r="158"/></clipPath><clipPath id="gBand"><rect x="70" y="422" width="380" height="26"/></clipPath></defs>
+          <circle class="glass" cx="260" cy="250" r="160"/>
+          <g clip-path="url(#gGl)"><g id="gCaps"></g></g>
+          <path class="thin" d="M150 170 A130 130 0 0 1 220 112" stroke-width="3" stroke="#fff" opacity=".9"/>
+          <text class="lab" x="430" y="120">R160</text>
+          <line class="thin" x1="374" y1="137" x2="425" y2="118"/>
+          <rect class="ln" x="150" y="400" width="220" height="22" rx="3" style="fill:#fff"/>
+          <rect class="panel" x="70" y="422" width="380" height="238" rx="6"/>
+          <g clip-path="url(#gBand)" id="gHatch"></g>
+          <line class="ln2" x1="70" y1="448" x2="450" y2="448"/>
+          <rect class="ln2" x="96" y="466" width="328" height="78" style="fill:var(--paper)"/>
+          <line class="thin" x1="96" y1="488" x2="424" y2="488"/>
+          <text class="lab" x="104" y="481">株式会社スチールワークス</text>
+          <text class="lab" x="416" y="481" text-anchor="end">No.SW-G</text>
+          <text class="ttl" x="260" y="528" text-anchor="middle">ショート動画ガチャ</text>
+          <g id="gHandle" role="button" aria-label="ハンドルを回す" tabindex="0">
+            <circle cx="165" cy="604" r="40" style="fill:#fff" class="ln"/>
+            <circle cx="165" cy="604" r="30" class="thin"/>
+            <rect class="knob" x="123" y="597" width="84" height="14" rx="7"/>
+            <circle cx="165" cy="604" r="7" fill="var(--cyan)"/>
+          </g>
+          <text class="lab g-pulse" id="gHint" x="165" y="666" text-anchor="middle">CLICK ▲</text>
+          <rect class="ln" x="300" y="572" width="110" height="64" rx="6" style="fill:var(--ink)"/>
+          <text class="lab" x="355" y="652" text-anchor="middle">とりだしぐち</text>
+          <g id="gDrop"></g>
+        </svg>
+      </div>
+      <div class="rv">
+        <div class="g-k">HOW TO PLAY</div>
+        <p style="margin-top:10px;color:var(--ink2)">下のボタンか、ガチャのハンドルを押してください。カプセルの中に入っている動画を紹介します。</p>
+        <button class="btn solid g-btn" id="gPlay"><span id="gPlayTxt">ガチャを回す</span> <span class="arr">↻</span></button>
+        <div class="g-result" id="gResult">
+          <i class="corner tl"></i><i class="corner br"></i>
+          <div class="g-rank" id="gRank"></div>
+          <h3 id="gTitle"></h3>
+          <p id="gText"></p>
+          <a id="gLink" href="#" target="_blank" rel="noopener" style="display:none">動画を見る <span class="mono">→</span></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="ph-view" id="phView" role="dialog" aria-modal="true"><div class="ph-top"><div><b id="phTitle"></b><span class="mono" id="phCount"></span></div><button class="ph-x" id="phClose" type="button">閉じる ×</button></div><div class="ph-main"><img id="phImg" alt=""></div><button class="ph-nav ph-prev" id="phPrev" type="button" aria-label="前の写真">‹</button><button class="ph-nav ph-next" id="phNext" type="button" aria-label="次の写真">›</button><div class="ph-thumbs" id="phThumbs"></div></div>
+<div id="gPlayer" class="g-player"><div class="g-pbox"><button id="gPlayerClose" type="button" class="g-pclose">閉じる ×</button><div id="gPlayerBox"></div></div></div>
+
+<!-- ================= FIELDS ================= -->
+<section class="sec" style="padding-top:40px">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="sec-no">SECTION<b>04</b></div>
+      <div><h2>施工分野と対応エリア</h2></div>
+    </div>
+    <div class="fields rv">
+      <div class="field"><div class="t">FIELD-A</div><h4>製造工場での鉄筋組立</h4><button class="ph-btn" type="button" data-set="factory"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="9" cy="10" r="1.8" fill="currentColor"/><path d="M4 18l5-5 4 4 3-3 4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>写真を見る<span class="mono">5</span></button></div>
+      <div class="field"><div class="t">FIELD-B</div><h4>橋脚・橋梁</h4><button class="ph-btn" type="button" data-set="bridge"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="9" cy="10" r="1.8" fill="currentColor"/><path d="M4 18l5-5 4 4 3-3 4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>写真を見る<span class="mono">5</span></button></div>
+      <div class="field"><div class="t">FIELD-C</div><h4>住宅・建築基礎</h4><button class="ph-btn" type="button" data-set="house"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="9" cy="10" r="1.8" fill="currentColor"/><path d="M4 18l5-5 4 4 3-3 4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>写真を見る<span class="mono">5</span></button></div>
+      <div class="field"><div class="t">FIELD-D</div><h4>鉄筋加工</h4><button class="ph-btn" type="button" data-set="kakou"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="9" cy="10" r="1.8" fill="currentColor"/><path d="M4 18l5-5 4 4 3-3 4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>写真を見る<span class="mono">5</span></button></div>
+    </div>
+    <div class="areas rv"><span class="lab">AREA</span><span class="chip">全国対応</span></div>
+  </div>
+</section>
+
+<!-- ================= COMPANY ================= -->
+<section class="sec grid-bg" id="company">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="sec-no">SECTION<b>05</b></div>
+      <div><h2>会社概要</h2></div>
+    </div>
+    <div class="titleblock rv">
+      <table class="tb-table">
+        <tr><th>商号</th><td>株式会社スチールワークス</td></tr>
+        <tr><th>所在地</th><td>〒693-0101　島根県出雲市上島町2176-1</td></tr>
+        <tr><th>上津工場</th><td>〒693-0101　島根県出雲市上島町962</td></tr>
+        <tr><th>設立</th><td>令和2年4月</td></tr>
+        <tr><th>資本金</th><td>300万円</td></tr>
+        <tr><th>代表者</th><td>代表取締役　玉木 等</td></tr>
+        <tr><th>従業員数</th><td>15名</td></tr>
+        <tr><th>建設業許可</th><td>島根県知事許可 第9792号</td></tr>
+        <tr><th>事業内容</th><td>鉄筋工事業（加工・組立）</td></tr>
+      </table>
+      <div class="tb-side">
+        <div><div class="big">会社概要</div></div>
+        <div><div class="k">電話番号</div><div class="v" data-cfg="tel"></div></div>
+        <div><div class="k">FAX番号</div><div class="v" data-cfg="fax"></div></div>
+        <div><div class="k">メールアドレス</div><div class="v" style="word-break:break-all" data-cfg="mail"></div></div>
+        <div><div class="k">YouTube チャンネル</div><a class="yt" id="ytLink" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="1" y="4.5" width="22" height="15" rx="4" fill="#e62117"/><path d="M10 8.8v6.4l5.6-3.2z" fill="#fff"/></svg><span>チャンネルを見る</span><span class="arr mono">→</span></a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= RECRUIT ================= -->
+<section class="recruit" id="recruit">
+  <div class="grid-bg"></div>
+  <div class="wrap in">
+    <div class="rv">
+      <div class="sec-no">SECTION 06 / RECRUIT</div>
+      <h2>街の骨組みを、<br>いっしょにつくりませんか。</h2>
+      <p>経験の有無は問いません。丁寧な社内教育で、基本から一歩ずつ覚えられます。募集の詳細はお問い合わせください。</p>
+    </div>
+    <a href="#contact" class="btn solid rv">採用について問い合わせる <span class="arr">→</span></a>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section class="sec grid-bg" id="contact">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="sec-no">SECTION<b>07</b></div>
+      <div><h2>お問い合わせ</h2><p>鉄筋工事のご相談・お見積り、採用に関するお問い合わせはこちらから。</p></div>
+    </div>
+    <div class="contact rv">
+      <div class="ct"><div class="k">TEL</div><div class="v" data-cfg="tel"></div><div class="note" data-cfg="hours"></div></div>
+      <div class="ct"><div class="k">WEB</div><div class="v" style="font-size:18px" data-cfg="url"></div><div class="note">公式サイト</div></div>
+      <div class="ct"><div class="k">ADDRESS</div><div class="v ja">〒693-0101<br>島根県出雲市上島町2176-1</div></div>
+    </div>
+    <div class="access rv">
+      <a class="acc" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E5%B3%B6%E6%A0%B9%E7%9C%8C%E5%87%BA%E9%9B%B2%E5%B8%82%E4%B8%8A%E5%B3%B6%E7%94%BA2176-1&amp;travelmode=driving&amp;dir_action=navigate">
+        <div class="k">ACCESS 01</div>
+        <h3>本社へのアクセス</h3>
+        <p>〒693-0101　島根県出雲市上島町2176-1</p>
+        <span class="go"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 2C8 2 5 5 5 9c0 5 7 13 7 13s7-8 7-13c0-4-3-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" fill="currentColor"/></svg>Google マップでルート案内 <span class="mono">→</span></span>
+      </a>
+      <a class="acc" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E5%B3%B6%E6%A0%B9%E7%9C%8C%E5%87%BA%E9%9B%B2%E5%B8%82%E4%B8%8A%E5%B3%B6%E7%94%BA962&amp;travelmode=driving&amp;dir_action=navigate">
+        <div class="k">ACCESS 02</div>
+        <h3>上津工場へのアクセス</h3>
+        <p>〒693-0101　島根県出雲市上島町962</p>
+        <span class="go"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 2C8 2 5 5 5 9c0 5 7 13 7 13s7-8 7-13c0-4-3-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" fill="currentColor"/></svg>Google マップでルート案内 <span class="mono">→</span></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap"><span>© 株式会社スチールワークス</span><span class="mono">STEEL WORKS CO., LTD. ― IZUMO, SHIMANE</span></div>
+</footer>
+
+<script>
+/* ===== 正式情報はここを書き換える（仮の文字列） ===== */
+const CONFIG = {
+  tel:   '0853-48-1627',            // 電話番号
+  url:   'https://steelworks-izumo.pages.dev/',  // ホームページURL（Cloudflare Pages）
+  fax:   '0853-48-7070',            // FAX番号
+  mail:  's-w-th@icv.ne.jp',         // メールアドレス
+  youtube: 'https://www.youtube.com/@株式会社スチールワークス',  // YouTube チャンネルのURL
+  hours: '受付時間：8:00〜18:00',
+  heroVideo: ''                      // 例：'steelworks_homepage_30sec.mp4'（このHTMLと同じフォルダーに置く）
+};
+document.querySelectorAll('[data-cfg]').forEach(el=>{el.textContent=CONFIG[el.dataset.cfg]||''});
+document.getElementById('ytLink').href=CONFIG.youtube;
+
+/* トップ動画（あれば線画の代わりに流す） */
+(function(){
+  if(!CONFIG.heroVideo) return;
+  const v=document.getElementById('heroVideo'), m=document.getElementById('heroMedia');
+  v.src=CONFIG.heroVideo;
+  v.addEventListener('loadeddata',()=>m.classList.add('has-video'));
+})();
+
+/* ===== 線画：柱の鉄筋かご（アイソメ） ===== */
+(function(){
+  const g=document.getElementById('cage'), NS='http://www.w3.org/2000/svg';
+  const iso=(x,y,z)=>[380+(x-y)*0.866*1.0, 560-(x+y)*0.5*1.0 - z];
+  const add=(pts,cls,d)=>{
+    const p=document.createElementNS(NS,'path');
+    p.setAttribute('d','M'+pts.map(q=>iso(...q).map(n=>n.toFixed(1)).join(' ')).join(' L'));
+    p.setAttribute('class',cls+' ln'); g.appendChild(p);
+    const L=p.getTotalLength(); p.style.setProperty('--L',L); p.style.setProperty('--d',d+'s');
+  };
+  const W=150, H=440;
+  // 主筋（4隅＋中間）
+  const mains=[[0,0],[W,0],[W,W],[0,W],[W/2,0],[W,W/2],[W/2,W],[0,W/2]];
+  mains.forEach((m,i)=>add([[m[0],m[1],0],[m[0],m[1],H]],'main',0.2+i*0.12));
+  // 帯筋（フープ）
+  for(let k=0;k<10;k++){const z=30+k*42;
+    add([[0,0,z],[W,0,z],[W,W,z],[0,W,z],[0,0,z],[14,0,z+10]],'hoop',1.2+k*0.12);}
+  // 中子筋
+  for(let k=0;k<10;k+=2){const z=30+k*42+6; add([[W/2,0,z],[W/2,W,z]],'hoop',1.5+k*0.12); add([[0,W/2,z+4],[W,W/2,z+4]],'hoop',1.55+k*0.12);}
+  // 寸法線
+  add([[-40,0,0],[-40,0,H]],'dim',2.6); add([[0,-40,0],[W,-40,0]],'dim',2.7);
+  const t=(x,y,z,s,d)=>{const e=document.createElementNS(NS,'text');const [a,b]=iso(x,y,z);e.setAttribute('x',a);e.setAttribute('y',b);e.textContent=s;e.style.setProperty('--d',d+'s');g.appendChild(e);};
+  t(-60,0,H/2,'H=4400',2.9); t(W/2,-70,-10,'□-600×600',3.0); t(W+20,W+20,H-20,'HOOP D13@100',3.1);
+  // 基礎ベース
+  add([[-90,-90,0],[W+90,-90,0],[W+90,W+90,0],[-90,W+90,0],[-90,-90,0]],'dim',0.05);
+})();
+
+/* ===== 3D配筋図パネル：回る鉄筋かご ===== */
+(function(){
+  const g=document.getElementById('iso'), NS='http://www.w3.org/2000/svg';
+  const segs=[];
+  const line=(a,b,c,w)=>{const l=document.createElementNS(NS,'line');
+    l.setAttribute('stroke',c);l.setAttribute('stroke-width',w);l.setAttribute('stroke-linecap','round');g.appendChild(l);segs.push([a,b,l]);};
+  let ang=0.6;
+  const P=(x,y,z)=>{const c=Math.cos(ang),s=Math.sin(ang);const X=x*c-y*s,Y=x*s+y*c;return[200+X*1.25,170+Y*0.55-z*1.15];};
+  const draw=()=>{segs.forEach(([a,b,l])=>{const p=P(...a),q=P(...b);
+    l.setAttribute('x1',p[0]);l.setAttribute('y1',p[1]);l.setAttribute('x2',q[0]);l.setAttribute('y2',q[1]);});};
+  const loop=()=>{ang+=0.006;draw();requestAnimationFrame(loop)};
+  setTimeout(()=>{draw();if(!matchMedia('(prefers-reduced-motion: reduce)').matches)requestAnimationFrame(loop)},0);
+  const S=70;
+  for(let i=-2;i<=2;i++){ line([i*S/2,-S,-40],[i*S/2,S,-40],'#7fd3f0',1.4); line([-S,i*S/2,-40],[S,i*S/2,-40],'#7fd3f0',1.4); }
+  // 縦筋＋下のアンカー（土間筋の上で外向きに曲げ、1本目の土間筋との交点から少し出る長さ）
+  const ZB=-37, AD=S/2+7;   // 四つ角の方向へ、角に向かう1本目の交点(35,35)を少し越える
+  [[-1,-1],[1,-1],[1,1],[-1,1]].forEach(([sx,sy],i)=>{
+    const x=sx*S/3, y=sy*S/3;
+    line([x,y,ZB],[x,y,90],'#ffffff',2.2);
+    line([x,y,ZB],[sx*AD,sy*AD,ZB],'#ffffff',2.2);   // 土間の四つ角へ向ける
+  });
+  for(let k=0;k<6;k++){const z=-25+k*22;
+    line([-S/3,-S/3,z],[S/3,-S/3,z],'#14a6d8',1.3); line([S/3,-S/3,z],[S/3,S/3,z],'#14a6d8',1.3);
+    line([S/3,S/3,z],[-S/3,S/3,z],'#14a6d8',1.3); line([-S/3,S/3,z],[-S/3,-S/3,z],'#14a6d8',1.3);}
+})();
+
+/* ヘッダー・表示アニメ */
+const hd=document.getElementById('hd');
+addEventListener('scroll',()=>hd.classList.toggle('scrolled',scrollY>40),{passive:true});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+/* ===== ショート動画ガチャ（中身・URL・出やすさは仮） ===== */
+(function(){
+  /* 中身：title＝題名、text＝説明、file＝gacha_videos の mp4（url に YouTube のアドレスを入れても再生できる）、weight＝出やすさ（仮・同じ割合） */
+  const ITEMS=[
+    {big:true,title:'介護施設の基礎　3D配筋図',text:'図面から作った3D配筋図を、真上から・いろいろな角度から・アップで確認。クリックすると断面のリストも出ます。正確な施工につなげる取り組みです。',file:'gacha_videos/g05_3d_kaigo.mp4',url:'',weight:20},
+    {title:'鉄筋クイズ　単位質量　前編',text:'鉄筋1mあたりの重さ（単位質量）クイズ。D10〜D25 の6問に挑戦。あなたは何問わかるかな？',file:'gacha_videos/g04_quiz_zenpen.mp4',url:'',weight:20},
+    {title:'鉄筋クイズ　単位質量　後編',text:'後編は太い鉄筋 D29〜D51 の6問。全問正解できたかな？',file:'gacha_videos/g01_quiz_kouhen.mp4',url:'',weight:20},
+    {title:'鉄筋加工の仕事',text:'寸法を確認 → 切断 → 曲げ加工 → 加工表で確認してから出荷。加工ミスを防ぐ流れを紹介します。',file:'gacha_videos/g02_kakou.mp4',url:'',weight:20},
+    {title:'安全クイズ',text:'吊り荷の下を通ってもよい？　通路に材料を置いたままでよい？　現場の安全を〇×で確認しよう。',file:'gacha_videos/g03_anzen.mp4',url:'',weight:20}];  const NS='http://www.w3.org/2000/svg', $=id=>document.getElementById(id);
+  const mk=(tag,a,p)=>{const e=document.createElementNS(NS,tag);for(const k in a)e.setAttribute(k,a[k]);p&&p.appendChild(e);return e;};
+  for(let x=40;x<480;x+=18) mk('line',{x1:x,y1:448,x2:x+26,y2:422,class:'hatch'},$('gHatch'));
+  function cap(p,cx,cy,r,rot,fill,gold){const g=mk('g',{class:'cap'+(gold?' gold':''),transform:`translate(${cx} ${cy}) rotate(${rot})`},p);
+    mk('circle',{class:'s',r:r},g);mk('path',{class:'h',d:`M${-r} 0 A${r} ${r} 0 0 1 ${r} 0 Z`,fill:gold?'':fill},g);
+    mk('line',{x1:-r,y1:0,x2:r,y2:0,stroke:'var(--ink)','stroke-width':1.4},g);return g;}
+  const fills=['#0f2540','#14a6d8','#7fd3f0','#3a5373','#bfe6f5'];
+  const pts=[];let n=0;
+  while(pts.length<26&&n<4000){n++;const r=24,x=260+(Math.random()*2-1)*130,y=250+60+Math.random()*90-(pts.length>16?70:0);
+    if(Math.hypot(x-260,y-250)>158-r)continue;if(pts.some(q=>Math.hypot(q[0]-x,q[1]-y)<r*1.85))continue;pts.push([x,y]);}
+  pts.sort((a,b)=>a[1]-b[1]).forEach((q,i)=>cap($('gCaps'),q[0],q[1],24,Math.random()*360,fills[i%fills.length],i===7));
+  const pick=()=>{let r=Math.random()*ITEMS.reduce((a,b)=>a+b.weight,0);for(const it of ITEMS){if((r-=it.weight)<0)return it;}return ITEMS[0];};
+  let busy=false;
+  function play(){
+    if(busy)return;busy=true;$('gPlay').disabled=true;$('gHint').style.display='none';$('gResult').classList.remove('show','big');
+    const h=$('gHandle');h.classList.remove('g-spin');void h.getBBox();h.classList.add('g-spin');
+    const c0=$('gCaps');c0.classList.remove('g-shake');void c0.getBBox();c0.classList.add('g-shake');
+    const it=pick(),d=$('gDrop');d.innerHTML='';
+    const c=cap(d,355,540,20,-20,it.big?'':fills[1],!!it.big);
+    c.animate([{transform:'translate(355px,540px) rotate(-20deg)',opacity:0},{transform:'translate(355px,604px) rotate(160deg)',opacity:1}],{duration:600,delay:1100,easing:'cubic-bezier(.5,0,.8,1.4)',fill:'forwards'});
+    setTimeout(()=>{$('gRank').textContent='';$('gTitle').textContent=it.title;$('gText').textContent=it.text;
+      const a=$('gLink');if(it.url){a.href=it.url;a.style.display='inline-flex'}else{a.style.display='none'}
+      const r=$('gResult');r.classList.toggle('big',!!it.big);r.classList.add('show');
+      $('gPlay').disabled=false;$('gPlayTxt').textContent='もう一回まわす';busy=false;
+      if(it.url||it.file) setTimeout(()=>openPlayer(it),700);},1900);
+  }
+  /* 動画プレーヤー（縦長・ページの上に開く） */
+  function ytId(u){const m=u.match(/(?:shorts\/|v=|youtu\.be\/|embed\/)([\w-]{6,})/);return m?m[1]:'';}
+  function openPlayer(it){const box=$('gPlayerBox');box.innerHTML='';
+    if(it.file){const v=document.createElement('video');v.src=it.file;v.controls=true;v.autoplay=true;v.playsInline=true;box.appendChild(v);}
+    else{const f=document.createElement('iframe');f.src='https://www.youtube.com/embed/'+ytId(it.url)+'?autoplay=1&rel=0';f.allow='autoplay; encrypted-media; fullscreen';f.allowFullscreen=true;box.appendChild(f);}
+    $('gPlayer').classList.add('open');}
+  function closePlayer(){$('gPlayer').classList.remove('open');$('gPlayerBox').innerHTML='';}
+  $('gPlayerClose').addEventListener('click',closePlayer);$('gPlayer').addEventListener('click',e=>{if(e.target.id==='gPlayer')closePlayer();});
+  window.swGachaPlay=play;
+  $('gPlay').addEventListener('click',play);$('gHandle').addEventListener('click',play);
+  $('gHandle').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')play();});
+})();
+/* SPECIAL ボタン → ガチャ欄を出して移動 */
+(function(){
+  const g=document.getElementById('gacha');
+  document.getElementById('spOpen').addEventListener('click',()=>{
+    g.classList.add('open');
+    g.querySelectorAll('.rv').forEach(e=>e.classList.add('on'));
+    setTimeout(()=>g.scrollIntoView({behavior:'smooth',block:'start'}),30);
+    setTimeout(()=>window.swGachaPlay&&window.swGachaPlay(),900);   // 移動したら自動でガチャを回す
+  });
+  document.getElementById('gClose').addEventListener('click',()=>{
+    g.classList.remove('open');
+    document.getElementById('tech').scrollIntoView({behavior:'smooth',block:'start'});
+  });
+})();
+/* 施工分野の写真ビューア（写真は field_photos\各フォルダ。使う写真は PHOTOS に並べる。空いている番号は白紙） */
+(function(){
+  const SETS={factory:'製造工場での鉄筋組立',bridge:'橋脚・橋梁',house:'住宅・建築基礎',kakou:'鉄筋加工'};
+  const PHOTOS={factory:['01','02','03'],bridge:['01','02','03','05','06'],house:['01','02','03','04','05'],kakou:['01','02']};
+  let N=0; const $=id=>document.getElementById(id);
+  let set='',i=0;
+  const src=(s,k)=>`field_photos/${s}/${PHOTOS[s][k]}.jpg`;
+  function show(k){i=(k+N)%N;$('phImg').src=src(set,i);$('phImg').alt=SETS[set]+' '+(i+1);
+    $('phCount').textContent=(i+1)+' / '+N;[...$('phThumbs').children].forEach((t,j)=>t.classList.toggle('on',j===i));}
+  document.querySelectorAll('.ph-btn').forEach(b=>{const m=b.querySelector('.mono');if(m)m.textContent=PHOTOS[b.dataset.set].length;});
+  function open(s){set=s;N=PHOTOS[s].length;if(!N)return;$('phTitle').textContent=SETS[s];const th=$('phThumbs');th.innerHTML='';
+    for(let k=0;k<N;k++){const im=document.createElement('img');im.src=src(s,k);im.alt='';im.addEventListener('click',()=>show(k));th.appendChild(im);}
+    show(0);$('phView').classList.add('open');document.body.style.overflow='hidden';}
+  function close(){$('phView').classList.remove('open');document.body.style.overflow='';}
+  document.querySelectorAll('.ph-btn').forEach(b=>b.addEventListener('click',()=>open(b.dataset.set)));
+  $('phPrev').addEventListener('click',()=>show(i-1));$('phNext').addEventListener('click',()=>show(i+1));
+  $('phClose').addEventListener('click',close);
+  $('phView').addEventListener('click',e=>{if(e.target.id==='phView'||e.target.classList.contains('ph-main'))close();});
+  addEventListener('keydown',e=>{if(!$('phView').classList.contains('open'))return;
+    if(e.key==='Escape')close();if(e.key==='ArrowLeft')show(i-1);if(e.key==='ArrowRight')show(i+1);});
+})();</script>
+</body>
+</html>

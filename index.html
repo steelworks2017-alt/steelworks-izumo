@@ -192,6 +192,8 @@ section.sec{padding:130px 0;position:relative}
 .ct .v{font:600 clamp(20px,2vw,26px)/1.4 var(--mono);margin-top:14px;word-break:break-all}
 .ct .v.ja{font-family:var(--sans);font-size:17px;font-weight:700}
 .ct .note{font-size:13px;color:var(--ink2);margin-top:10px}
+.ct-go{display:inline-flex;align-items:center;gap:8px;margin-top:18px;padding:10px 18px;background:var(--ink);color:#fff;font-weight:700;font-size:14px;transition:.25s}   /* ルート案内と同じ形のボタン */
+.ct-go:hover{background:var(--cyan)}
 @media(max-width:900px){.contact{grid-template-columns:1fr}.ct{border-right:0;border-bottom:1px solid var(--line)}}
 
 .access{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:24px}
@@ -330,7 +332,8 @@ body{overflow-x:hidden}                                     /* 横にはみ出�
   .st p{font-size:12.5px;line-height:1.7}
   /* 3D配筋図 */
   .feature{gap:24px}
-  .feature h3{font-size:20px;margin-bottom:12px}
+  .feature h3{font-size:5.4vw;margin-bottom:12px;white-space:nowrap;letter-spacing:0}   /* 「作るものの形が、見てわかる。」を1行に */
+  .feature h3 br{display:none}
   .feature li{font-size:13px;padding:12px 0;gap:12px}
   /* 施工分野：2列のまま小さく */
   .field{padding:18px 4px 20px}
@@ -349,12 +352,16 @@ body{overflow-x:hidden}                                     /* 横にはみ出�
   .ct .v{font-size:16px;margin-top:8px}
   .ct .v.ja{font-size:14px}
   .ct .note{font-size:11.5px}
+  .ct-go{padding:8px 10px;font-size:12px;margin-top:12px;gap:6px;white-space:nowrap}
   /* アクセス（地図・ナビ）：2つ横並び */
   .access{grid-template-columns:1fr 1fr;gap:10px}
   .acc{padding:18px 12px}
   .acc h3{font-size:13px;margin:8px 0 4px;letter-spacing:0}
   .acc p{font-size:12.5px}
   .acc .go{padding:8px 10px;font-size:12px;margin-top:12px}
+  .acc{display:flex;flex-direction:column}                 /* ナビのボタンを左右で同じ高さにそろえる（下にそろえる） */
+  .acc p{margin-bottom:12px}
+  .acc .go{margin-top:auto;align-self:stretch}
   .recruit{padding:70px 0}
   .recruit h2{font-size:23px}
   .recruit p{font-size:14px}
@@ -381,7 +388,7 @@ body{overflow-x:hidden}                                     /* 横にはみ出�
   <div class="hero-media" id="heroMedia">
     <video id="heroVideo" muted loop playsinline autoplay preload="auto"></video>
     <!-- 動画が無いときの線画アニメ（柱の鉄筋かご） -->
-    <svg class="draw" viewBox="0 0 760 640" aria-hidden="true">
+    <svg class="draw" viewBox="0 -45 760 710" aria-hidden="true">  <!-- 上下を広げて、ベースの手前の角と上端が切れないように（12/27） -->
       <g id="cage"></g>
     </svg>
   </div>
@@ -609,8 +616,8 @@ body{overflow-x:hidden}                                     /* 横にはみ出�
       <div><h2>お問い合わせ</h2><p>鉄筋工事のご相談・お見積り、採用に関するお問い合わせはこちらから。</p></div>
     </div>
     <div class="contact rv">
-      <div class="ct"><div class="k">TEL</div><div class="v" data-cfg="tel"></div><div class="note" data-cfg="hours"></div></div>
-      <div class="ct"><div class="k">WEB</div><div class="v" style="font-size:18px" data-cfg="url"></div><div class="note">公式サイト</div></div>
+      <div class="ct"><div class="k">TEL</div><div class="v" data-cfg="tel"></div><div class="note" data-cfg="hours"></div><a class="ct-go" data-link="tel"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M6.6 10.8a15.2 15.2 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z" fill="currentColor"/></svg>電話をかける <span class="mono">→</span></a></div>
+      <div class="ct"><div class="k">WEB</div><div class="v" style="font-size:18px" data-cfg="url"></div><div class="note">公式サイト</div><a class="ct-go" data-link="url" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm6.9 6h-2.9a15.7 15.7 0 0 0-1.4-3.6A8 8 0 0 1 18.9 8zM12 4c.8 1.2 1.5 2.5 1.9 4h-3.8c.4-1.5 1.1-2.8 1.9-4zM4.3 14a8.2 8.2 0 0 1 0-4h3.4a16.5 16.5 0 0 0 0 4zm.8 2h2.9c.3 1.3.8 2.5 1.4 3.6A8 8 0 0 1 5.1 16zM8 8H5.1a8 8 0 0 1 4.3-3.6C8.8 5.5 8.3 6.7 8 8zm4 12c-.8-1.2-1.5-2.5-1.9-4h3.8c-.4 1.5-1.1 2.8-1.9 4zm2.3-6H9.7a14.7 14.7 0 0 1 0-4h4.6a14.7 14.7 0 0 1 0 4zm.3 5.6c.6-1.1 1.1-2.3 1.4-3.6h2.9a8 8 0 0 1-4.3 3.6zm1.7-5.6a16.5 16.5 0 0 0 0-4h3.4a8.2 8.2 0 0 1 0 4z" fill="currentColor"/></svg>ホームページを開く <span class="mono">→</span></a></div>
       <div class="ct"><div class="k">ADDRESS</div><div class="v ja">〒693-0101<br>島根県出雲市上島町2176-1</div></div>
     </div>
     <div class="access rv">
@@ -646,6 +653,7 @@ const CONFIG = {
   heroVideo: ''                      // 例：'steelworks_homepage_30sec.mp4'（このHTMLと同じフォルダーに置く）
 };
 document.querySelectorAll('[data-cfg]').forEach(el=>{el.textContent=CONFIG[el.dataset.cfg]||''});
+document.querySelectorAll('[data-link]').forEach(el=>{const v=CONFIG[el.dataset.link]||'';el.href=el.dataset.link==='tel'?'tel:'+v.replace(/[^0-9+]/g,''):v;});   // 電話をかける／ホームページを開く ボタン
 document.getElementById('ytLink').href=CONFIG.youtube;
 
 /* トップ動画（あれば線画の代わりに流す） */
@@ -735,9 +743,43 @@ document.querySelectorAll('.rv').forEach(el=>io.observe(el));
     if(Math.hypot(x-260,y-250)>158-r)continue;if(pts.some(q=>Math.hypot(q[0]-x,q[1]-y)<r*1.85))continue;pts.push([x,y]);}
   pts.sort((a,b)=>a[1]-b[1]).forEach((q,i)=>cap($('gCaps'),q[0],q[1],24,Math.random()*360,fills[i%fills.length],i===7));
   const pick=()=>{let r=Math.random()*ITEMS.reduce((a,b)=>a+b.weight,0);for(const it of ITEMS){if((r-=it.weight)<0)return it;}return ITEMS[0];};
+  /* ガシャポンの音（音声ファイルは使わず、ブラウザの中で合成：ハンドルのガチャガチャ → カプセルのポン） */
+  const snd=(()=>{
+    let ctx=null,noise=null;
+    const get=()=>{
+      if(!ctx){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return null;ctx=new AC();
+        noise=ctx.createBuffer(1,ctx.sampleRate*0.5,ctx.sampleRate);const ch=noise.getChannelData(0);for(let i=0;i<ch.length;i++)ch[i]=Math.random()*2-1;}
+      if(ctx.state==='suspended')ctx.resume();
+      return ctx;};
+    const unlock=()=>{const c=get();if(!c)return;const s=c.createBufferSource();s.buffer=c.createBuffer(1,1,22050);s.connect(c.destination);s.start(0);};
+    ['pointerdown','touchend','keydown'].forEach(ev=>document.addEventListener(ev,unlock,{once:true,passive:true}));   // スマホは最初のタップで音を有効にする
+    function burst(c,out,t,f,q,dur,vol){                       // カチッ（短い雑音）
+      const s=c.createBufferSource();s.buffer=noise;const bp=c.createBiquadFilter();bp.type='bandpass';bp.frequency.value=f;bp.Q.value=q;
+      const g=c.createGain();g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(0.001,t+dur);
+      s.connect(bp);bp.connect(g);g.connect(out);s.start(t,Math.random()*0.3,dur+0.02);}
+    function tone(c,out,t,f0,f1,dur,vol,type){                  // ポン（音程が下がる短い音）
+      const o=c.createOscillator();o.type=type||'sine';o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f1,t+dur);
+      const g=c.createGain();g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+0.006);g.gain.exponentialRampToValueAtTime(0.001,t+dur);
+      o.connect(g);g.connect(out);o.start(t);o.stop(t+dur+0.02);}
+    function play(){
+      const c=get();if(!c)return;const t0=c.currentTime+0.03;
+      const out=c.createGain();out.gain.value=0.55;out.connect(c.destination);
+      // ハンドルを回す「ガチャ、ガチャ、ガチャ」（ラチェットのカチカチ＋重いガコン）
+      const clicks=[0,0.09,0.17,0.25,0.33,0.42,0.52,0.63,0.75,0.88];
+      clicks.forEach((dt,i)=>{burst(c,out,t0+dt,2600+Math.random()*500,6,0.035,0.55);burst(c,out,t0+dt+0.012,1200,4,0.03,0.25);
+        if(i%3===0)tone(c,out,t0+dt,180,90,0.07,0.35,'triangle');});
+      burst(c,out,t0+0.98,500,1.5,0.12,0.6);tone(c,out,t0+0.98,140,60,0.12,0.45,'triangle');   // 最後のガコン
+      // カプセルが出てくる「コロコロ……ポン」
+      [1.18,1.27,1.34].forEach((dt,i)=>burst(c,out,t0+dt,1800-i*150,8,0.03,0.35));
+      tone(c,out,t0+1.58,980,320,0.16,0.6);burst(c,out,t0+1.58,1500,5,0.05,0.5);              // ポン
+      tone(c,out,t0+1.74,760,300,0.09,0.25);burst(c,out,t0+1.74,1500,5,0.03,0.25);             // 小さくはねる
+      tone(c,out,t0+1.84,640,300,0.06,0.12);
+    }
+    return {play};
+  })();
   let busy=false;
   function play(){
-    if(busy)return;busy=true;$('gPlay').disabled=true;$('gHint').style.display='none';$('gResult').classList.remove('show','big');
+    if(busy)return;busy=true;try{snd.play()}catch(e){}$('gPlay').disabled=true;$('gHint').style.display='none';$('gResult').classList.remove('show','big');
     const h=$('gHandle');h.classList.remove('g-spin');void h.getBBox();h.classList.add('g-spin');
     const c0=$('gCaps');c0.classList.remove('g-shake');void c0.getBBox();c0.classList.add('g-shake');
     const it=pick(),d=$('gDrop');d.innerHTML='';

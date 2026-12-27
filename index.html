@@ -299,6 +299,16 @@ body{overflow-x:hidden}                                     /* 横にはみ出�
   .hero p.lead{font-size:14px}
   .hero .btns{flex-direction:column;gap:12px}
   .hero .btns .btn{justify-content:center}
+  /* トップ：3Dの絵を上、文字を下に分けて重ならないように（12/27） */
+  .hero{min-height:0;flex-direction:column;align-items:stretch;padding:70px 0 40px}
+  .hero-media{position:relative;inset:auto}
+  .hero-media svg{position:relative;right:auto;top:auto;transform:none;display:block;width:88%;max-width:330px;max-height:none;margin:0 auto;opacity:1}
+  .hero::after{display:none}
+  .hero-content{margin-top:4px}
+  .hero p.lead{margin-top:16px}
+  .hero .btns{margin-top:26px}
+  .hero-meta{position:relative;left:auto;bottom:auto;margin:28px 0 0 18px;font-size:10px}
+  .scroll{display:none}
 
   /* 下のほう：縦1列をやめて、小さめの文字で2列（パソコンに近い並び） */
   section.sec{padding:72px 0}
@@ -313,6 +323,7 @@ body{overflow-x:hidden}                                     /* 横にはみ出�
   .stat .k{font-size:9px;letter-spacing:.1em}
   .stat .v{font-size:24px}
   .stat .v small{font-size:11px;margin-left:2px}
+  .stat .v[style]{font-size:18px !important;white-space:nowrap;letter-spacing:0;line-height:1.6 !important}   /* 「全国対応」を1行に（12/27） */
   /* 事業内容のカード：2列×2段 */
   .cards{grid-template-columns:1fr 1fr}
   .card{padding:20px 14px 18px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}

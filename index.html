@@ -194,6 +194,7 @@ section.sec{padding:130px 0;position:relative}
 .ct .note{font-size:13px;color:var(--ink2);margin-top:10px}
 .ct-go{display:inline-flex;align-items:center;gap:8px;margin-top:18px;padding:10px 18px;background:var(--ink);color:#fff;font-weight:700;font-size:14px;transition:.25s}   /* ルート案内と同じ形のボタン */
 .ct-go:hover{background:var(--cyan)}
+@media(min-width:561px){.ct-go{display:none}}   /* 12/27 パソコンでは「電話をかける」「ホームページを開く」のボタンは出さない（スマホだけ） */
 @media(max-width:900px){.contact{grid-template-columns:1fr}.ct{border-right:0;border-bottom:1px solid var(--line)}}
 
 .access{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:24px}
@@ -657,7 +658,7 @@ body{overflow-x:hidden}                                     /* 横にはみ出�
 const CONFIG = {
   tel:   '0853-48-1627',            // 電話番号
   url:   'https://steelworks-izumo.pages.dev/',  // ホームページURL（Cloudflare Pages）
-  fax:   '0853-48-7070',            // FAX番号
+  fax:   '0853-77-7070',            // FAX番号
   mail:  's-w-th@icv.ne.jp',         // メールアドレス
   youtube: 'https://www.youtube.com/@株式会社スチールワークス',  // YouTube チャンネルのURL
   hours: '受付時間：8:00〜18:00',
